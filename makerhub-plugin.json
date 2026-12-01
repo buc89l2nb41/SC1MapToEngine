@@ -1,0 +1,160 @@
+{
+  "manifestVersion": 1,
+  "id": "sc1map-to-engine",
+  "name": "SC1MapToEngine",
+  "summary": "스타1 유즈맵을 분석한 기획서에 대해 묻고 답합니다 (유닛·트리거·로케이션·시스템).",
+  "requires": {
+    "python": ">=3.10"
+  },
+  "install": {
+    "check": [
+      ".venv/Scripts/python.exe",
+      ".venv/Lib/site-packages/mcp"
+    ],
+    "command": "python -m venv .venv && .venv\\Scripts\\python -m pip install -r requirements.txt"
+  },
+  "mcp": {
+    "command": ".venv\\Scripts\\python -m plugin.server"
+  },
+  "env": [],
+  "files": {
+    "outputDir": "outputs",
+    "outputs": [
+      "md",
+      "json",
+      "svg",
+      "png",
+      "html"
+    ],
+    "import": [
+      "*/기획서/*",
+      "*/makerhub/*"
+    ]
+  },
+  "docs": "README.md",
+  "actions": {
+    "list_maps": {
+      "paid": false,
+      "produces": [
+        "md",
+        "json"
+      ],
+      "test": {
+        "arguments": {}
+      }
+    },
+    "analyze_map": {
+      "paid": false,
+      "produces": [
+        "md",
+        "json",
+        "svg",
+        "png",
+        "html"
+      ]
+    },
+    "map_overview": {
+      "paid": false,
+      "produces": [
+        "md",
+        "json"
+      ],
+      "test": {
+        "arguments": {},
+        "requiresFiles": [
+          "maps/Marine Special Forces SE.scx"
+        ]
+      }
+    },
+    "search_map": {
+      "paid": false,
+      "produces": [
+        "md",
+        "json"
+      ],
+      "test": {
+        "arguments": {
+          "query": "Victory"
+        },
+        "requiresFiles": [
+          "maps/Marine Special Forces SE.scx"
+        ]
+      }
+    },
+    "get_trigger": {
+      "paid": false,
+      "produces": [
+        "md",
+        "json"
+      ],
+      "test": {
+        "arguments": {
+          "index": 41
+        },
+        "requiresFiles": [
+          "maps/Marine Special Forces SE.scx"
+        ]
+      }
+    },
+    "get_unit": {
+      "paid": false,
+      "produces": [
+        "md",
+        "json"
+      ],
+      "test": {
+        "arguments": {
+          "name": "Marine"
+        },
+        "requiresFiles": [
+          "maps/Marine Special Forces SE.scx"
+        ]
+      }
+    },
+    "get_location": {
+      "paid": false,
+      "produces": [
+        "md",
+        "json"
+      ],
+      "test": {
+        "arguments": {
+          "index": 16
+        },
+        "requiresFiles": [
+          "maps/Marine Special Forces SE.scx"
+        ]
+      }
+    },
+    "get_system": {
+      "paid": false,
+      "produces": [
+        "md",
+        "json"
+      ],
+      "test": {
+        "arguments": {
+          "kind": "victory"
+        },
+        "requiresFiles": [
+          "maps/Marine Special Forces SE.scx"
+        ]
+      }
+    },
+    "read_doc": {
+      "paid": false,
+      "produces": [
+        "md",
+        "json"
+      ],
+      "test": {
+        "arguments": {
+          "doc": "01"
+        },
+        "requiresFiles": [
+          "maps/Marine Special Forces SE.scx"
+        ]
+      }
+    }
+  }
+}

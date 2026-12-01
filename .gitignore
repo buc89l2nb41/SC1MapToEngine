@@ -1,0 +1,14 @@
+# 파이썬
+.venv/
+__pycache__/
+*.pyc
+
+# 맵 파일과 분석 결과는 올리지 않음 (남의 맵·작성자 정보가 들어 있음)
+maps/*
+!maps/.gitkeep
+output/
+outputs/
+
+# 기타
+.DS_Store
+Thumbs.db
